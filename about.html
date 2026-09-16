@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interest Map — nene</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">nene</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#works">Works</a>
+      <a href="about.html" aria-current="page">Interest Map</a>
+      <a href="cv.html">CV</a>
+      <a class="print-link" href="portfolio.html">PDF</a>
+      <span class="language-switcher" aria-label="Language"><button class="lang-button" type="button" data-lang="ja">JP</button><button class="lang-button" type="button" data-lang="en">EN</button><button class="lang-button" type="button" data-lang="zh">CH</button></span>
+    </nav>
+  </header>
+
+  <main class="interest-map-page">
+    <section class="interest-map-canvas" aria-labelledby="interest-map-title">
+      <div class="interest-map-heading-row">
+        <div>
+          <h1 id="interest-map-title" class="interest-map-title">Interest Map</h1>
+          <p class="interest-map-intro">左から右へ流れる時間の中で、生まれ、近づき、混ざり、離れながら現在まで続く関心の群島。</p>
+        </div>
+        <div class="interest-map-controls">
+          <span>DRAG TO TILT</span>
+          <span>SCROLL TO ZOOM</span>
+          <button class="interest-reset" type="button">RESET VIEW</button>
+        </div>
+      </div>
+
+      <div class="interest-map-visual interest-archipelago" id="interest-archipelago">
+        <canvas class="interest-terrain" aria-label="Interest archipelago. Drag to tilt the map, scroll to zoom, and select work points for details."></canvas>
+        <div class="interest-label-layer"></div>
+        <div class="interest-tooltip" hidden></div>
+      </div>
+
+      <div class="interest-map-key" aria-label="Interest Map legend">
+        <span><i class="interest-key-island"></i> Interest / Concept</span>
+        <span><i class="interest-key-pattern"></i> Interest / Concept</span>
+        <span><i class="interest-key-work-band"></i> Work / Duration</span>
+        <span class="interest-map-key-note">横方向は時間。白黒の模様がそれぞれの関心領域を区別し、距離と重なりが関心の接近・混合・分離を示す。作品は色のついた小さな領域として制作期間を持ち、hover / tapで作品情報が現れる。制作期間は現在仮配置。</span>
+      </div>
+
+      <div class="interest-map-accessible-list">
+        <p class="eyebrow">CURRENT ARCHIPELAGO</p>
+        <p>動くもの・生き物 — 幼少期から現在 ／ 宇宙 — 中学生頃から現在 ／ タコ・知覚 — 大学頃から現在 ／ ミクロ・尺度 — 修士2年頃から現在 ／ 都市・電車・生活 — 博士課程から現在</p>
+      </div>
+    </section>
+
+    <section class="interest-map-note" aria-labelledby="interest-note-title">
+      <p class="eyebrow" id="interest-note-title">Background</p>
+      <p>このInterest Mapの背景となる、幼少期からの関心、宇宙、非人間、生命についてのインタビュー。</p>
+      <a href="https://100banch.com/magazine/78511/" target="_blank" rel="noopener">100BANCH — つくり続けるために、アートとサイエンスの境界を越える——Noah’s Ark：古山寧々 ↗</a>
+    </section>
+  </main>
+  <footer class="site-footer"><p>© nene</p></footer>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/interest-map.js"></script>
+</body>
+</html>
