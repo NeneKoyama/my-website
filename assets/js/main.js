@@ -72,6 +72,33 @@ document.querySelectorAll('[data-featured-showcase]').forEach((showcase) => {
   if (document.body.dataset.staticLanguage) return;
   const translations = {
     en: {
+      "人間の誕生を、人間ではない存在が演じることはできるだろうか。": "Can a nonhuman entity perform the story of a human birth?",
+      "母親から自身の出生時の話を聞き取り、光に応答して変形・移動するDNA液滴を演者とした演劇映像を制作した。": "Drawing on my mother’s account of my birth, I created a theatrical film in which light-responsive DNA droplets perform through deformation and movement.",
+      "生命と非生命の境界にあるような存在に演じる役割を委ねることで、「生まれる」という出来事を人間の外側から捉えることを試みている。": "By entrusting the role of performer to entities at the boundary of living and nonliving matter, the work approaches birth from outside the human perspective.",
+      "2026年11月18日–12月20日、Up & Coming（東京・神宮前）で開催された「彼らのまなざし、その先の私たち」に出品。顕微鏡映像、演劇の12場面を印刷したバックライトフィルム、DNA液滴のための台本によって展示空間を構成した。": "Presented in the group exhibition at Up & Coming, Jingumae, Tokyo, 18 November–20 December 2026. The installation brings together microscope footage, twelve scenes printed on backlit film, and the score for the DNA droplets.",
+      "DNAナノ構造体が集合してできる液滴。光の波長を切り替えると、DNAの結合・解離が変化する。局所的な光照射によって、変形や方向性のある移動が生じる。": "These droplets form through the assembly of DNA nanostructures. Switching the wavelength of light changes DNA association and dissociation. Local illumination can produce deformation and directional motion.",
+      "母親の語りを、DNA液滴のための台本へと翻訳した。楽譜の記譜法を参考に、光を当てる位置・形・波長・時間・反復回数を記号として記した。": "I translated my mother’s narrative into a score for DNA droplets. Drawing on musical notation, I encoded the location, shape, wavelength and duration of illumination, as well as repetitions.",
+      "台本に沿って顕微鏡下で光を照射し、液滴の振る舞いを撮影した。": "Following the score, I illuminated the droplets under a microscope and filmed their behavior.",
+      "出産時、陣痛に耐える母親は、テレビで格闘技の選手が痛みに耐える姿に自分を重ねていた。": "During labor, my mother identified with the fighters enduring pain in a martial arts match on television.",
+      "画面に映る2つのDNA液滴を選手の拳に見立て、互いの拳がぶつかり合う場面を表現した。紫外線と可視光を三角形の形で照射し、液滴を交互に変形させる。": "Two DNA droplets on screen stand in for the fighters’ fists. Triangular patterns of ultraviolet and visible light deform the droplets in turn, evoking the collision of fists.",
+      "紫の三角形＝紫外線（UV）、黄色の三角形＝可視光（VIS）。照射位置と静止画の対応は模式的なもので、厳密な照射時刻は未照合。": "Purple triangles: ultraviolet (UV); yellow triangles: visible light (VIS). The illumination overlay is schematic; exact timing has not been verified.",
+      "制作協力：東京科学大学 総合研究院 化学生命科学研究所 瀧ノ上研究室": "Scientific and technical collaboration: Takinoue Laboratory, Laboratory for Chemistry and Life Science, Institute of Integrated Research, Institute of Science Tokyo.",
+      "制作協力・技術指導：鵜殿寛岳（瀧ノ上研究室 特任助教）": "Scientific and technical guidance: Hirotake Udono, Specially Appointed Assistant Professor, Takinoue Laboratory.",
+      "展示風景｜Up & Coming（2026）": "Installation view | Up & Coming (2026)",
+      "展示風景（2026）": "Installation view (2026)",
+      "演劇映像の一場面": "Scene from the theatrical film",
+      "非人間が、人間の誕生を演じる。": "A nonhuman performance of human birth.",
+      "光の波長で動くDNA液滴": "DNA droplets moved by light",
+      "光の波長の切り替えで変形・移動するDNA液滴": "Deformation and motion of DNA droplets under switching illumination",
+      "DNA液滴のための台本をつくる": "A score for DNA droplets",
+      "作者による演劇スクリプト（Section A–H）": "The artist’s performance score (Sections A–H)",
+      "拳がぶつかる場面を、DNA液滴で演じる": "DNA droplets perform a collision of fists",
+      "演劇映像の全編を見る（YouTube）": "Watch the full film (YouTube)",
+      "Section C｜出産中のK-1（22秒）": "Section C | K-1 during childbirth (22 seconds)",
+      "図をクリックすると拡大できます。": "Click the figure to enlarge. The original score and diagram are in Japanese.",
+      "展示": "Exhibition",
+      "制作協力": "Credits",
+
       'Works': 'Works', 'Featured Works': 'Featured Works', 'Interest Map': 'Interest Map',
       'Human / nonhuman, movement, perception, life.': 'Human / nonhuman, movement, perception, life.',
       'Selected projects': 'Selected projects', 'More works': 'More works',
@@ -94,6 +121,33 @@ document.querySelectorAll('[data-featured-showcase]').forEach((showcase) => {
       '［展示歴・技術協力・クレジットを追加］': '[Exhibition history, technical collaborators, and credits to be added]'
     },
     zh: {
+      "人間の誕生を、人間ではない存在が演じることはできるだろうか。": "非人类存在能否演绎人类的诞生？",
+      "母親から自身の出生時の話を聞き取り、光に応答して変形・移動するDNA液滴を演者とした演劇映像を制作した。": "我以母亲讲述的自己的出生经历为基础，创作了一部以可响应光线、发生变形与移动的DNA液滴为演员的戏剧影像。",
+      "生命と非生命の境界にあるような存在に演じる役割を委ねることで、「生まれる」という出来事を人間の外側から捉えることを試みている。": "通过将表演的角色交给处于生命与非生命边界的存在，作品尝试从人类之外重新理解“诞生”。",
+      "2026年11月18日–12月20日、Up & Coming（東京・神宮前）で開催された「彼らのまなざし、その先の私たち」に出品。顕微鏡映像、演劇の12場面を印刷したバックライトフィルム、DNA液滴のための台本によって展示空間を構成した。": "作品于2026年11月18日至12月20日在东京神宫前的 Up & Coming 群展中展出。展览由显微镜影像、印有十二个戏剧场景的背光胶片及DNA液滴的剧本构成。",
+      "DNAナノ構造体が集合してできる液滴。光の波長を切り替えると、DNAの結合・解離が変化する。局所的な光照射によって、変形や方向性のある移動が生じる。": "这些液滴由DNA纳米结构聚集形成。切换光的波长会改变DNA的结合与解离；局部照射可引起变形及定向运动。",
+      "母親の語りを、DNA液滴のための台本へと翻訳した。楽譜の記譜法を参考に、光を当てる位置・形・波長・時間・反復回数を記号として記した。": "我将母亲的叙述转译为DNA液滴的剧本，借鉴乐谱记谱法，以符号记录照射的位置、形状、波长、时长及重复次数。",
+      "台本に沿って顕微鏡下で光を照射し、液滴の振る舞いを撮影した。": "依据剧本，在显微镜下进行光照射并拍摄液滴的行为。",
+      "出産時、陣痛に耐える母親は、テレビで格闘技の選手が痛みに耐える姿に自分を重ねていた。": "分娩时，母亲忍受阵痛，将自己与电视中忍受疼痛的格斗选手联系起来。",
+      "画面に映る2つのDNA液滴を選手の拳に見立て、互いの拳がぶつかり合う場面を表現した。紫外線と可視光を三角形の形で照射し、液滴を交互に変形させる。": "画面中的两个DNA液滴代表格斗选手的拳头。通过三角形的紫外光与可见光照射，使液滴交替变形，呈现双拳碰撞的场面。",
+      "紫の三角形＝紫外線（UV）、黄色の三角形＝可視光（VIS）。照射位置と静止画の対応は模式的なもので、厳密な照射時刻は未照合。": "紫色三角形：紫外光（UV）；黄色三角形：可见光（VIS）。照射范围为示意，尚未核对精确照射时间。",
+      "制作協力：東京科学大学 総合研究院 化学生命科学研究所 瀧ノ上研究室": "制作协作：东京科学大学综合研究院化学生命科学研究所瀧ノ上研究室。",
+      "制作協力・技術指導：鵜殿寛岳（瀧ノ上研究室 特任助教）": "制作协作及技术指导：鵜殿寛岳（瀧ノ上研究室特任助教）。",
+      "展示風景｜Up & Coming（2026）": "展览现场｜Up & Coming（2026）",
+      "展示風景（2026）": "展览现场（2026）",
+      "演劇映像の一場面": "戏剧影像片段",
+      "非人間が、人間の誕生を演じる。": "由非人类演绎人类的诞生。",
+      "光の波長で動くDNA液滴": "由光的波长驱动的DNA液滴",
+      "光の波長の切り替えで変形・移動するDNA液滴": "切换光照波长时DNA液滴的变形与移动",
+      "DNA液滴のための台本をつくる": "为DNA液滴创作剧本",
+      "作者による演劇スクリプト（Section A–H）": "作者创作的演出剧本（Section A–H）",
+      "拳がぶつかる場面を、DNA液滴で演じる": "由DNA液滴演绎双拳碰撞",
+      "演劇映像の全編を見る（YouTube）": "观看完整演出影像（YouTube）",
+      "Section C｜出産中のK-1（22秒）": "Section C｜分娩中的K-1（22秒）",
+      "図をクリックすると拡大できます。": "点击图示可放大。原始乐谱及图示为日文。",
+      "展示": "展览",
+      "制作協力": "鸣谢",
+
       'Works': '作品', 'Featured Works': '重点作品', 'Interest Map': '兴趣图谱', 'Human / nonhuman, movement, perception, life.': '人类／非人类、运动、感知、生命。',
       'Selected projects': '精选项目', 'More works': '更多作品',
       '人魚の肉': '人鱼之肉', '月面ミクロ彫刻展示会「Noah’s Ark」': '月面微型雕塑展「Noah’s Ark」',
@@ -116,7 +170,7 @@ document.querySelectorAll('[data-featured-showcase]').forEach((showcase) => {
   };
 
   const original = new WeakMap();
-  const translatable = [...document.querySelectorAll('p,h1,h2,h3,li,span,a')].filter(el => !el.closest('.language-switcher'));
+  const translatable = [...document.querySelectorAll('p,h1,h2,h3,li,span,a,figcaption')].filter(el => !el.closest('.language-switcher'));
   translatable.forEach(el => {
     if (el.children.length === 0) original.set(el, el.textContent.trim());
   });
