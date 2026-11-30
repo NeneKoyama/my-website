@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>nene — Portfolio PDF (EN)</title>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#111;
+    --muted:#6b6b6b;
+    --hair:#d8d8d8;
+    --paper:#fff;
+    --bg:#e8e8e8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",YuGothic,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body{padding:18px 0 40px}
+  .toolbar{width:297mm;margin:0 auto 10px;display:flex;justify-content:flex-end;gap:8px}
+  .toolbar button{border:1px solid #bbb;background:#fff;padding:8px 12px;font:inherit;cursor:pointer}
+  .sheet{width:297mm;height:210mm;margin:0 auto 14px;background:var(--paper);padding:11mm 13mm 10mm;overflow:hidden;position:relative;box-shadow:0 1px 7px rgba(0,0,0,.22);break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  .eyebrow{margin:0 0 2.4mm;font-size:6.6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  h1,h2,h3,h4,p{margin:0}
+  .rule{border-top:.35mm solid var(--ink)}
+  .thin-rule{border-top:.18mm solid var(--hair)}
+
+  /* PAGE 1 */
+  .page1{display:grid;grid-template-columns:.78fr 1.42fr;grid-template-rows:1fr;column-gap:18mm}
+  .profile{grid-column:1;grid-row:1;display:flex;flex-direction:column;padding-right:2mm}
+  .profile-name{font-size:35pt;line-height:.92;font-weight:400;letter-spacing:-.04em;margin-bottom:6mm}
+  .real-name{font-size:9.6pt;font-weight:600;margin-bottom:4.5mm}
+  .bio{font-size:7.65pt;line-height:1.68;max-width:100%}
+  .bio p+p{margin-top:3.2mm}
+  .portrait{margin-top:8mm;width:46%;aspect-ratio:1/1;border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;color:#777;font-size:5.8pt;letter-spacing:.12em}
+
+  .page1-right{grid-column:2;grid-row:1;display:grid;grid-template-rows:auto 1fr;gap:5mm;min-height:0;border-left:.25mm dotted #bcbcbc;padding-left:9mm}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:2mm;border-bottom:.35mm solid var(--ink)}
+  .section-head h2{font-size:15pt;font-weight:500;letter-spacing:-.02em}
+  .activities-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm 7mm;align-items:start}
+  .activity-block{break-inside:avoid}
+  .activity-block h3{font-size:7.5pt;text-transform:uppercase;letter-spacing:.07em;margin-bottom:1.7mm}
+  .activity-list{display:grid;gap:1.25mm}
+  .activity-row{display:grid;grid-template-columns:11mm 1fr;gap:2mm;font-size:6.8pt;line-height:1.35}
+  .activity-row time{color:var(--muted);font-variant-numeric:tabular-nums}
+  .activity-row .sub{display:block;color:var(--muted);margin-top:.3mm;font-size:6.15pt}
+
+  /* PAGE 3 — WORK CATALOGUE */
+  .page3{display:grid;grid-template-rows:auto 1fr;gap:7mm}
+  .catalog-header{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:3mm;border-bottom:.35mm solid var(--ink)}
+  .catalog-header h1{font-size:19pt;font-weight:500;letter-spacing:-.025em}
+  .catalog-header .en{font-size:6.7pt;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);padding-bottom:1mm}
+  .catalog{display:grid;grid-template-columns:1fr 1fr;column-gap:16mm;align-content:start}
+  .catalog-col{display:grid;align-content:start}
+  .catalog-row{display:grid;grid-template-columns:11mm 15mm 1fr;gap:3mm;align-items:baseline;padding:4.3mm 0;border-top:.18mm solid var(--hair)}
+  .catalog-col .catalog-row:first-child{border-top:none;padding-top:0}
+  .catalog-no,.catalog-year{font-size:7pt;color:var(--muted);font-variant-numeric:tabular-nums}
+  .catalog-title{font-size:11pt;line-height:1.35;font-weight:500;letter-spacing:-.015em}
+  .catalog-note{display:block;margin-top:1mm;font-size:6.2pt;font-weight:400;color:var(--muted);letter-spacing:.02em}
+
+  /* PAGE 2 */
+  .page2{display:grid;grid-template-rows:auto 1fr;gap:5mm}
+  .ex-header{display:grid;grid-template-columns:42mm 1fr;gap:8mm;align-items:end;padding-bottom:3mm;border-bottom:.35mm solid var(--ink)}
+  .ex-header h1{font-size:19pt;font-weight:500;letter-spacing:-.025em}
+  .ex-header .en{font-size:6.7pt;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);padding-bottom:1mm}
+  .ex-columns{display:grid;grid-template-columns:1fr 1fr;gap:12mm;min-height:0}
+  .year-stack{display:flex;flex-direction:column;gap:4.3mm;align-items:stretch}
+  .year-group{display:grid;grid-template-columns:16mm 1fr;gap:3mm;align-items:start}
+  .year-group h2{font-size:7.4pt;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.35mm}
+  .entries{display:grid;gap:2.55mm}
+  .entry{break-inside:avoid}
+  .entry h3{font-size:7.45pt;line-height:1.27;font-weight:600;margin-bottom:.45mm}
+  .entry p{font-size:6.25pt;line-height:1.32;color:#333}
+  .entry a{color:inherit;text-decoration:none}
+
+
+
+  /* WORK DETAIL PAGES */
+  .work-detail{display:grid;grid-template-rows:auto 1fr;gap:6mm}
+  .work-detail-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:3mm;border-bottom:.35mm solid var(--ink)}
+  .work-index{font-size:6.7pt;letter-spacing:.14em;color:var(--muted)}
+  .work-detail-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:10mm;min-height:0}
+  .work-hero{border:1px solid var(--hair);min-height:0;display:flex;align-items:center;justify-content:center;color:#8a8a8a;font-size:7pt;letter-spacing:.08em;background:#fafafa}
+  .work-copy{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:1mm 0}
+  .work-copy-top{display:grid;gap:2.5mm}
+  .work-type{font-size:6.5pt;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .work-title-row{display:grid;grid-template-columns:10mm 1fr;gap:3mm;align-items:start}
+  .work-title-no{font-size:7pt;line-height:1.2;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:1.5mm;letter-spacing:.06em}
+  .work-title{font-size:20pt;line-height:1.08;font-weight:500;letter-spacing:-.025em}
+  .work-subtitle{font-size:7pt;line-height:1.35;color:var(--muted)}
+  .work-year-big{font-size:9pt;font-variant-numeric:tabular-nums}
+  .work-concept{margin-top:3mm;padding-top:3.5mm;border-top:.18mm solid var(--hair)}
+  .work-concept h3{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2mm}
+  .work-concept p{font-size:8pt;line-height:1.72}
+  .work-concept p+p{margin-top:2.2mm}
+  .work-meta{padding-top:3mm;border-top:.18mm solid var(--hair);font-size:6.4pt;line-height:1.45;color:var(--muted)}
+  .work-gallery{display:grid;grid-template-rows:auto 1fr;gap:6mm}
+  .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:3mm;border-bottom:.35mm solid var(--ink)}
+  .gallery-head h2{font-size:13pt;font-weight:500}
+  .gallery-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4mm;min-height:0}
+  .gallery-item{min-height:0;display:grid;grid-template-rows:1fr auto;gap:1.3mm}
+  .gallery-image{border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;color:#8a8a8a;font-size:6.5pt;letter-spacing:.08em;background:#fafafa;min-height:0}
+  .gallery-caption{font-size:5.8pt;line-height:1.25;color:var(--muted)}
+
+
+  /* PHOTO-ONLY WORK PAGES */
+  .work-photo-only{display:grid;grid-template-rows:auto 1fr auto;gap:6mm}
+  .work-photo-only .photo-only-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:3mm;border-bottom:.35mm solid var(--ink)}
+  .work-photo-only .photo-only-body{display:grid;grid-template-columns:1fr;min-height:0}
+  .work-photo-only .photo-only-image{min-height:0;overflow:hidden;background:#fafafa;border:1px solid var(--hair)}
+  .work-photo-only .photo-only-image img{width:100%;height:100%;object-fit:cover;display:block}
+  .work-photo-only .photo-only-foot{display:grid;grid-template-columns:16mm 1fr auto;gap:4mm;align-items:end}
+  .work-photo-only .photo-only-no{font-size:7pt;color:var(--muted);letter-spacing:.08em}
+  .work-photo-only .photo-only-title{font-size:15pt;line-height:1.15;font-weight:500;letter-spacing:-.02em}
+  .work-photo-only .photo-only-year{font-size:7pt;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  @media print{
+    @page{size:297mm 210mm;margin:0}
+    html,body{background:#fff;width:297mm!important;min-width:297mm!important;max-width:297mm!important}
+    body{padding:0;margin:0!important}
+    .toolbar{display:none!important}
+    .sheet{margin:0!important;box-shadow:none!important;width:297mm!important;height:210mm!important;min-width:297mm!important;max-width:297mm!important;min-height:210mm!important;max-height:210mm!important;break-after:page;page-break-after:always;transform:none!important}
+    .sheet:last-of-type{break-after:auto;page-break-after:auto}
+    .page1{padding-top:8mm!important;padding-bottom:7mm!important;overflow:hidden!important}
+  }
+
+  .work-hero{overflow:hidden;padding:0}
+  .work-hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .gallery-image{overflow:hidden;padding:0}
+  .gallery-image img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .work-title--top{margin-top:2mm;font-size:16pt;line-height:1.15;font-weight:500;letter-spacing:-.02em}
+  .work-detail-head>div{min-width:0}
+  .work-detail-head .work-subtitle{margin-top:1mm;font-size:7pt;color:var(--muted)}
+  .work-detail-grid--image-only{grid-template-columns:1.55fr .85fr}
+  .gallery-placeholder{background:#e9e9e9 !important;border:0 !important}
+
+  .portrait{overflow:hidden;background:#f4f4f4}
+  .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:62% 27%;transform:scale(1.22);transform-origin:62% 28%}
+  .process-sheet{display:grid;grid-template-rows:auto 1fr auto;gap:8mm}
+  .process-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:3mm;border-bottom:.35mm solid var(--ink)}
+  .process-head h2{font-size:14pt;font-weight:500;line-height:1.15}
+  .process-grid{display:grid;grid-template-columns:1fr 1fr;gap:14mm;min-height:0}
+  .process-col{display:flex;flex-direction:column;gap:7mm}
+  .process-block h3{font-size:10pt;margin:0 0 3mm;font-weight:600}
+  .process-block p{font-size:7.6pt;line-height:1.72;margin:0}
+  .process-block p+p{margin-top:2mm}
+  .process-meta{padding-top:3mm;border-top:.18mm solid var(--hair);font-size:6.2pt;line-height:1.5;color:var(--muted)}
+
+
+/* Technical System v26 */
+.technical-sheet{display:grid;grid-template-rows:auto 1fr;gap:9mm}
+.technical-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:3mm;border-bottom:.35mm solid var(--ink)}
+.technical-head h2{margin:0;font-size:18pt;font-weight:600;line-height:1.15}
+.technical-kicker{margin:1.5mm 0 0;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.technical-layout{display:grid;grid-template-rows:1.25fr .75fr;gap:9mm;min-height:0}
+.technical-flow{display:grid;grid-template-columns:1fr 9mm 1.25fr 9mm 1fr;align-items:center;gap:4mm;min-height:0}
+.technical-box{height:100%;min-height:72mm;background:#f0f0f0;border:.25mm solid #d2d2d2;padding:5mm;display:grid;grid-template-rows:auto 1fr;gap:4mm}
+.technical-box-label{margin:0;font-size:7pt;letter-spacing:.12em;color:#777}
+.technical-placeholder{border:.25mm dashed #c4c4c4;background:#e8e8e8}
+.technical-flow-arrow{font-size:18pt;text-align:center;color:#888;font-weight:300}
+.technical-notes{display:grid;grid-template-columns:1fr 1fr;gap:12mm;border-top:.25mm solid #ccc;padding-top:6mm}
+.technical-note-block h3{margin:0 0 5mm;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase}
+.technical-note-lines{display:grid;gap:4mm}
+.technical-note-lines span{display:block;border-bottom:.25mm solid #d2d2d2;height:5mm}
+
+
+  /* CV first page print-fit */
+  .page1 .profile-name{font-size:31pt;margin-bottom:4.5mm}
+  .page1 .real-name{margin-bottom:3mm}
+  .page1 .bio{font-size:6.9pt;line-height:1.48}
+  .page1 .bio p+p{margin-top:1.55mm}
+  .page1 .portrait{margin-top:4.5mm;width:40%}
+  .page1-right{gap:3.5mm;padding-left:7.5mm}
+  .page1 .section-head{padding-bottom:1.5mm}
+  .page1 .section-head h2{font-size:13pt}
+  .page1 .activities-grid{gap:3mm 6mm}
+  .page1 .activity-block h3{font-size:6.9pt;margin-bottom:1.2mm}
+  .page1 .activity-list{gap:.85mm}
+  .page1 .activity-row{grid-template-columns:10mm 1fr;gap:1.5mm;font-size:6.15pt;line-height:1.27}
+  .page1 .activity-row .sub{font-size:5.7pt;line-height:1.25}
+
+  /* Portfolio web navigation */
+  .portfolio-bottom-back{width:88vw;max-width:none;margin:0 auto;background:#fff;border-top:1px solid var(--line,#d8d8d8);padding:34px 4vw 70px;font-size:16px;color:var(--muted,#6d6d6d)}
+  .portfolio-bottom-back a:hover{opacity:.55}
+  @media print{
+    .site-header,.portfolio-bottom-back{display:none!important}
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html">nene</a>
+<nav aria-label="Primary" class="nav">
+<a href="index.html#works">Works</a>
+<a href="about.html">Interest Map</a>
+<a href="cv-en.html">CV</a>
+<a aria-current="page" class="print-link" href="portfolio.html">PDF</a>
+<span aria-label="Language" class="language-switcher"><a class="lang-button" href="portfolio.html">JP</a><a aria-current="page" class="lang-button is-active" href="portfolio-en.html">EN</a><a class="lang-button" href="portfolio-zh.html">CH</a></span>
+</nav>
+</header>
+<div class="toolbar"><button onclick="window.print()">Print / Save PDF</button></div>
+<section class="sheet page1">
+<div class="profile">
+<h1 class="profile-name">nene</h1>
+<p class="real-name">Nene Koyama</p>
+<div class="bio"><p>Born in Gifu, Japan, in 1999.</p><p>Completed the Graduate School of Art at Tama Art University in 2025.</p><p>She then spent one year as a researcher at the Takinoue Laboratory, Laboratory for Chemistry and Life Science, Institute of Integrated Research, Institute of Science Tokyo, where she pursued artistic production and research related to bioart.</p><p>Since 2026, she has been enrolled in the doctoral program in the Department of Electrical Engineering and Bioscience, Graduate School of Advanced Science and Engineering, Waseda University, researching artistic expression across aesthetics and science.</p><p>Her practice centers on kinetic art and bioart, exploring “relationships between humans and nonhumans” and “humans as seen from nonhuman perspectives.”</p><p>Since childhood, she has been drawn to living creatures and “things that move,” developing an interest in questions such as how nonhuman beings perceive the world and where the boundary between life and nonlife lies.</p><p>From these interests, her practice has expanded into kinetic expression using electronics and bioart.</p><p>She also reconsiders how humans perceive, assign meaning to, and appreciate other beings, exploring forms of perception and appreciation that do not take humans as the sole standard.</p></div>
+<div class="portrait"><img alt="Portrait of Nene Koyama" src="assets/images/profile/nene-profile.jpg"/></div>
+</div>
+<div class="page1-right">
+<div class="section-head"><div><p class="eyebrow">Activities / Background</p><h2>Activities / Background</h2></div></div>
+<div class="activities-grid">
+<div class="activity-block">
+<h3>Education / Research Appointments</h3>
+<div class="activity-list">
+<div class="activity-row"><time>2023.03</time><div>BFA, Media Arts Course, Department of Information Design, Faculty of Art and Design, Tama Art University</div></div>
+<div class="activity-row"><time>2025.03</time><div>Completed the Graduate School of Art, Tama Art University</div></div>
+<div class="activity-row"><time>2025.04–2026.03</time><div>Researcher, Takinoue Laboratory, Laboratory for Chemistry and Life Science, Institute of Integrated Research, Institute of Science Tokyo</div></div>
+<div class="activity-row"><time>2026.04–Present</time><div>Doctoral Program, Department of Electrical Engineering and Bioscience, Graduate School of Advanced Science and Engineering, Waseda University</div></div>
+</div>
+</div>
+<div class="activity-block">
+<h3>Grants &amp; Support</h3>
+<div class="activity-list">
+<div class="activity-row"><time>2026</time><div>Kumagai Masatoshi Cultural Foundation, Contemporary Artist Grant Program — Selected</div></div>
+<div class="activity-row"><time>2026</time><div>Arts Council Tokyo Start-up Grant — Selected</div></div>
+<div class="activity-row"><time>2026</time><div>Tamabi Up &amp; Coming 2026 — Selected</div></div>
+<div class="activity-row"><time>2025</time><div>100BANCH Support Project — Selected</div></div>
+</div>
+</div>
+<div class="activity-block">
+<h3>Awards</h3>
+<div class="activity-list">
+<div class="activity-row"><time>2024</time><div>Selected for Tama Art University Graduate School Completion Exhibition “Selected Exhibition”</div></div>
+<div class="activity-row"><time>2023</time><div>Selected as an Outstanding Graduation Work, Tama Art University</div></div>
+<div class="activity-row"><time>2023</time><div>The 29th Campus Genius Contest — Awarded</div></div>
+</div>
+</div>
+<div class="activity-block">
+<h3>Residencies</h3>
+<div class="activity-list">
+<div class="activity-row"><time>2026</time><div>Shenzhen, China — Institute of Synthetic Biology, Shenzhen Institute of Advanced Technology (SIAT), Chinese Academy of Sciences</div></div>
+<div class="activity-row"><time>2024</time><div>Berlin, Germany — Chiharu Shiota Studio</div></div>
+<div class="activity-row"><time>2023</time><div>Chiang Mai, Thailand — Apichatpong Weerasethakul Studio</div></div>
+<div class="activity-row"><time>2022</time><div>Berlin, Germany — Berlin University of the Arts (UdK)</div></div>
+</div>
+</div>
+<div class="activity-block">
+<h3>Workshops</h3>
+<div class="activity-list">
+<div class="activity-row"><time>2023</time><div>ICC Kids Program 2023 related workshop “Make Yourself as Seen by Things”<span class="sub">2023.08.11 &amp; 08.18 / ICC 4F Special Space</span></div></div>
+<div class="activity-row"><time>2019</time><div>“Art in Space Development”<span class="sub">2019.09.15 / The University of Tokyo, Hongo Campus, Advanced Science and Technology Building</span></div></div>
+</div>
+</div>
+<div class="activity-block">
+<h3>Interviews / Media</h3>
+<div class="activity-list">
+<div class="activity-row"><time>2026</time><div>100BANCH Magazine: “Crossing the Boundary Between Art and Science in Order to Keep Making — Noah’s Ark: Nene Koyama”<span class="sub">2026.03.16</span></div></div>
+<div class="activity-row"><time>2023</time><div>ISAS × Art: Visualizing Space Science with Artists!<span class="sub">2023.12.27</span></div></div>
+<div class="activity-row"><time>2023</time><div>Introduction to the Orbital Art Laboratory on BS Yoshimoto<span class="sub">2023.12.15</span></div></div>
+<div class="activity-row"><time>2023</time><div>ICC Kids Program 2023 Gallery Talk by Participating Artists<span class="sub">2023.08.01</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sheet page2">
+<div class="ex-header"><h1>Exhibitions</h1><p class="en">Exhibitions</p></div>
+<div class="ex-columns">
+<div class="year-stack">
+<section class="year-group"><h2>2026</h2><div class="entries">
+<article class="entry"><h3>“We Realized We Had Become ○” Exhibition</h3><p>2026.04.01–2026.04.07<br/>AVA artist-run-space (Taito, Tokyo)</p></article>
+</div></section>
+<section class="year-group"><h2>2025</h2><div class="entries">
+<article class="entry"><h3>Bio-Aesthetics Exhibition 2025</h3><p>2025.12.18–2025.12.22<br/>Waseda University, Nishi-Waseda Campus (Shinjuku, Tokyo)</p></article>
+<article class="entry"><h3>Shima no Mirai Expo</h3><p>2025.10.25<br/>Iki Island (Nagasaki)</p></article>
+<article class="entry"><h3>Shibuya Mirai Expo — 100BANCH Festival 2025</h3><p>2025.07.11–2025.07.13<br/>100BANCH (Shibuya, Tokyo)</p></article>
+<article class="entry"><h3>Tama Art University Graduate School Media Arts Course Research &amp; Production Exhibition 2024 “render”</h3><p>2025.03.07–2025.03.09<br/>BankART KAIKO (Yokohama, Kanagawa)</p></article>
+<article class="entry"><h3>Tama Art University Graduation Works / Graduate Completion Works Exhibition 2025 “Selected Exhibition”</h3><p>2025.01.10–2025.01.13<br/>Tama Art University, Hachioji Campus (Hachioji, Tokyo)</p></article>
+</div></section>
+<section class="year-group"><h2>2024</h2><div class="entries">
+<article class="entry"><h3>TUB 37th Exhibition “TUB showing 2024”</h3><p>2024.10.01–2024.10.06<br/>Tama Art University TUB, Midtown Tower 5F (Minato, Tokyo)</p></article>
+<article class="entry"><h3>Lunar Art Project @ Space Exploration Field</h3><p>2024.08.10–2024.08.24<br/>Sagamihara City Museum (Sagamihara, Kanagawa)</p></article>
+<article class="entry"><h3>Tama Art University Open Campus 2024</h3><p>2024.07.13–2024.07.14<br/>Tama Art University, Hachioji Campus (Hachioji, Tokyo)</p></article>
+<article class="entry"><h3>Lunar Art Project @ Space Exploration Field</h3><p>2024.06.16–2024.07.17<br/>Unicom Plaza Sagamihara (Sagamihara, Kanagawa)</p></article>
+<article class="entry"><h3>“inter_” Tama Art University Graduate School Information Design Research Exhibition 2024</h3><p>2024.03.08–2024.03.10<br/>Kitasenju BUoY (Adachi, Tokyo)</p></article>
+</div></section>
+</div>
+<div class="year-stack">
+<section class="year-group"><h2>2023</h2><div class="entries">
+<article class="entry"><h3>Space Design Conference</h3><p>2023.12.16<br/>The University of Tokyo, Komaba II Campus</p></article>
+<article class="entry"><h3>Tama Art University Art &amp; Design 2023</h3><p>2023.12.05–2023.12.07<br/>Tama Art University, Multipurpose Seminar Rooms 22-308/309</p></article>
+<article class="entry"><h3>TUB showing 2023</h3><p>2023.12.04–2023.12.24<br/>TUB Midtown Design Hub</p></article>
+<article class="entry"><h3>Maker Faire Tokyo 2023</h3><p>2023.10.14–2023.10.15<br/>Tokyo Big Sight</p></article>
+<article class="entry"><h3>ICC Kids Program 2023 “Hi, Nice to Meet Me”</h3><p>2023.08.01–2023.08.20<br/>NTT InterCommunication Center [ICC], Gallery A (Tokyo)</p></article>
+<article class="entry"><h3>“Stitches on the Reverse Side” Tama Art University Media Arts Course Graduation Exhibition 2023</h3><p>2023.02.24–2023.02.26<br/>3331 Arts Chiyoda (Chiyoda, Tokyo)</p></article>
+<article class="entry"><h3>Tama Art University Graduation Works / Graduate Completion Works Exhibition 2022</h3><p>2023.01.12–2023.01.15<br/>Tama Art University, Hachioji Campus (Hachioji, Tokyo)</p></article>
+</div></section>
+<section class="year-group"><h2>2022</h2><div class="entries">
+<article class="entry"><h3>Space Art Exhibition</h3><p>2022.02.24–2022.03.05<br/>Labcafe (Hongo-sanchome, Tokyo)</p></article>
+<article class="entry"><h3>“Null” (Third-Year Student Off-Campus Exhibition)</h3><p>2022.01.29–2022.01.30<br/>Sagamihara Citizens Gallery (Sagamihara, Kanagawa)</p></article>
+</div></section>
+<section class="year-group"><h2>2021</h2><div class="entries">
+<article class="entry"><h3>“P Department AUTUMN EXHIBITION”</h3><p>2021.11.16–2021.11.18<br/>Tama Art University, Information Design Building 3F</p></article>
+<article class="entry"><h3>Tama Art University Open Campus 2021</h3><p>2021.07.17–2021.07.18<br/>Tama Art University, Information Design Building 2F, Room 206</p></article>
+</div></section>
+</div>
+</div>
+</section>
+<section class="sheet page3">
+<div class="catalog-header"><h1>Works Catalogue</h1><p class="en">Works / Catalogue</p></div>
+<div class="catalog"><div class="catalog-col"><div class="catalog-row"><span class="catalog-no">01</span><span class="catalog-year">2023</span><div class="catalog-title">What if “☆¿※◉♯” mimics me?<span class="catalog-note">What if “☆¿※◉♯” mimics me?</span></div></div><div class="catalog-row"><span class="catalog-no">02</span><span class="catalog-year">2025–2026</span><div class="catalog-title">THE HUMAN BIRTH<span class="catalog-note">A performance of human birth by the nonhuman</span></div></div><div class="catalog-row"><span class="catalog-no">03</span><span class="catalog-year">2024</span><div class="catalog-title">Mermaid's Flesh<span class="catalog-note">Mermaid's Flesh</span></div></div><div class="catalog-row"><span class="catalog-no">04</span><span class="catalog-year">2024</span><div class="catalog-title">Lunar Micro-sculpture Exhibition “Noah’s Ark”<span class="catalog-note">Luna micro sculpture exhibition “Noah’s Ark”</span></div></div><div class="catalog-row"><span class="catalog-no">05</span><span class="catalog-year">2023</span><div class="catalog-title">Translating What the Creatures I Lived With Saw.<span class="catalog-note">Translate the object as seen by the creatures I lived with.</span></div></div></div><div class="catalog-col"><div class="catalog-row"><span class="catalog-no">06</span><span class="catalog-year">2023</span><div class="catalog-title">Etude to Become an Octopus<span class="catalog-note">Etudes for becoming an octopus</span></div></div><div class="catalog-row"><span class="catalog-no">07</span><span class="catalog-year">2023</span><div class="catalog-title">My Appearance as Seen from an Octopus<span class="catalog-note">My appearance as seen from an octopus</span></div></div><div class="catalog-row"><span class="catalog-no">08</span><span class="catalog-year">2023</span><div class="catalog-title">Orbital Font<span class="catalog-note">Orbital fonts</span></div></div><div class="catalog-row"><span class="catalog-no">09</span><span class="catalog-year">2021</span><div class="catalog-title">THE Home PLANET<span class="catalog-note">Archive</span></div></div><div class="catalog-row"><span class="catalog-no">10</span><span class="catalog-year">2022</span><div class="catalog-title">Where Are We?<span class="catalog-note">Where are we? / Archive</span></div></div></div></div>
+</section>
+<section class="sheet work-detail"><div class="work-detail-head"><div><p class="work-index">WORK 01 / 2023</p><h1 class="work-title work-title--top">What if “☆¿※◉♯” mimics me?</h1><p class="work-subtitle">What if “☆¿※◉♯” mimics me?</p></div><p class="eyebrow">Media Installation</p></div><div class="work-detail-grid work-detail-grid--image-only"><div class="work-hero"><img alt="What if “☆¿※◉♯” mimics me?" src="assets/images/work-covers/gibutsuka.webp"/></div><div class="work-copy"><div class="work-copy-top"><p class="work-year-big">2023</p><div class="work-concept"><h3>Concept</h3><p>I call the act of things understanding humans by analogy with things “objectification.” This series imagines the artist’s body and movement as seen from objects in a room, and presents those imagined forms as kinetic sculptures.</p></div></div></div></div></section><section class="sheet process-sheet"><div class="process-head"><div><h2>What if “☆¿※◉♯” mimics me?</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 01</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>Humans often understand nonhuman entities by likening them to people — anthropomorphism. This work began with the reverse question: if objects were to understand humans, what kind of forms would humans take from their point of view?</p><p>Assuming that objects such as computers, chairs, and intercoms each have different modes of contact and different worlds within the same living space, the work attempts to invert a human-centered perspective.</p></section><section class="process-block"><h3>Concept Development</h3><p>I call the act of things understanding humans by analogy with things “objectification.” This series imagines the artist’s body and movement as seen from objects in a room, and presents those imagined forms as kinetic sculptures.</p><p>The human figure was reconfigured from multiple viewpoints, including those of a computer, ice cream, bread, a bed, tea, glasses, a hair dryer, lighting, an intercom, and face mites.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>I observed relationships between everyday objects and people, extracting the body parts and human movements with which each object comes into contact. These were translated into different forms and movements, and realized as multiple kinetic sculptures using Arduino, servo motors, stepper motors, discarded objects, and other materials.</p></section></div></div><div class="process-meta">2023 / Media Installation / electronic work / Arduino, servo motor, stepping motor, found objects</div></section><section class="sheet work-detail">
+<div class="work-detail-head"><p class="work-index">WORK 02 / 2025–2026</p><p class="eyebrow">Video / BioArt Installation</p></div>
+<div class="work-detail-grid">
+<div class="work-hero"><img alt="" src="assets/images/human-birth/installation-2026.webp"/></div>
+<div class="work-copy">
+<div class="work-copy-top">
+<p class="work-type">Video / BioArt Installation</p>
+<h1 class="work-title">THE HUMAN BIRTH</h1>
+<p class="work-subtitle">A performance of human birth by the nonhuman</p>
+<p class="work-year-big">2025–2026</p>
+<div class="work-concept"><h3>Concept</h3><p>Can a nonhuman entity perform the story of a human birth?</p><p>Drawing on my mother’s account of my birth, I created a theatrical film in which light-responsive DNA droplets perform through deformation and movement.</p><p>By entrusting the role of performer to entities at the boundary of living and nonliving matter, the work approaches birth from outside the human perspective.</p></div>
+</div>
+<div class="work-meta">Light-responsive DNA droplets</div>
+</div>
+</div>
+</section><section class="sheet work-gallery">
+<div class="gallery-head"><h2>THE HUMAN BIRTH</h2><p class="work-index">IMAGES / 2025–2026</p></div>
+<div class="gallery-grid">
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/human-birth/installation-2026.webp"/></div><p class="gallery-caption">Installation view / 2026</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/human-birth/installation-2026-02.webp"/></div><p class="gallery-caption">Installation view / 2026</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/human-birth/k1-scene.webp"/></div><p class="gallery-caption">Scene from the film</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/human-birth/score-and-performance.webp"/></div><p class="gallery-caption">Production process</p></div>
+</div>
+</section><section class="sheet process-sheet"><div class="process-head"><div><h2>THE HUMAN BIRTH</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 02</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Light-responsive DNA droplets</h3><p>These droplets form through the assembly of DNA nanostructures. Switching the wavelength of light changes DNA association and dissociation. Local illumination can produce deformation and directional motion.</p></section><section class="process-block"><h3>Production process</h3><p>I translated my mother’s narrative into a score for DNA droplets. Drawing on musical notation, I encoded the location, shape, wavelength and duration of illumination, as well as repetitions.</p><p>Following the score, I illuminated the droplets under a microscope and filmed their behavior.</p></section></div><div class="process-col"><section class="process-block"><h3>Scene</h3><p>During labor, my mother identified with the fighters enduring pain in a martial arts match on television.</p><p>Two DNA droplets on screen stand in for the fighters’ fists. Triangular patterns of ultraviolet and visible light deform the droplets in turn, evoking the collision of fists.</p></section></div></div><div class="process-meta">2025–2026 / Video / BioArt Installation / Scientific collaboration: Takinoue Laboratory, Institute of Science Tokyo</div></section><section class="sheet work-detail">
+<div class="work-detail-head"><p class="work-index">WORK 03 / 2024</p><p class="eyebrow">BioArt Installation</p></div>
+<div class="work-detail-grid">
+<div class="work-hero"><img alt="" src="assets/images/mermaids/hero.webp"/></div>
+<div class="work-copy">
+<div class="work-copy-top">
+<p class="work-type">BioArt Installation</p>
+<h1 class="work-title">Mermaid's Flesh</h1>
+<p class="work-subtitle">Mermaid's Flesh</p>
+<p class="work-year-big">2024</p>
+<div class="work-concept"><h3>Concept</h3><p>This work cultivates human and fish cells under different culture conditions in an attempt to recreate the flesh of the mythical mermaid through cell culture.</p><p>During the exhibition, cells are cultured in three vessels shaped as a human, a fish, and a mermaid, and continue to proliferate throughout the exhibition period.</p><p>At the scale of the cell, the work considers the boundary between human and nonhuman, the conditions by which species are distinguished, and the question of what it means to be human.</p></div>
+</div>
+<div class="work-meta">1000 × 500 × 2000 mm / DIY bio<br/>Photo: Yuki Kobayashi</div>
+</div>
+</div>
+</section><section class="sheet work-gallery">
+<div class="gallery-head"><h2>Mermaid's Flesh</h2><p class="work-index">IMAGES / 2024</p></div>
+<div class="gallery-grid">
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/mermaids/installation-01.webp"/></div><p class="gallery-caption">Installation view / Photo: Yuki Kobayashi</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/mermaids/installation-02.webp"/></div><p class="gallery-caption">Installation view / Photo: Yuki Kobayashi</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/mermaids/detail-01.webp"/></div><p class="gallery-caption">Detail / Photo: Yuki Kobayashi</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/mermaids/detail-02.webp"/></div><p class="gallery-caption">Detail / Photo: Yuki Kobayashi</p></div>
+</div>
+</section><section class="sheet process-sheet"><div class="process-head"><div><h2>Mermaid's Flesh</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 03</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>In cell culture, the conditions for survival and proliferation are shaped not only by the cell type but also by the surrounding environment, including culture medium and serum. The work begins by reconsidering the boundary between human and fish through combinations of cells and culture environments.</p></section><section class="process-block"><h3>Concept Development</h3><p>The project attempts to recreate the flesh of the mythical mermaid through cell culture. By juxtaposing three conditions — human-shaped, fish-shaped, and mermaid-shaped — it asks where the categories “human,” “fish,” and “mermaid” come into being.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>Three culture conditions were established: human cells with fish-derived serum; fish cells with human-derived serum; and alternating cultures of human and fish cells. These were assigned respectively to human-, fish-, and mermaid-shaped vessels and grown in a gel-like medium. The continuing culture process during the exhibition itself was presented as part of the work.</p></section></div></div><div class="process-meta">2024 / BioArt Installation / 1000 × 500 × 2000 mm / DIY bio / Photo: Yuki Kobayashi</div></section><section class="sheet work-detail">
+<div class="work-detail-head"><p class="work-index">WORK 04 / 2024</p><p class="eyebrow">Video Installation</p></div>
+<div class="work-detail-grid">
+<div class="work-hero"><img alt="" src="assets/images/noahs-ark/hero.webp"/></div>
+<div class="work-copy">
+<div class="work-copy-top">
+<p class="work-type">Video Installation</p>
+<h1 class="work-title">Lunar Micro-sculpture Exhibition “Noah’s Ark”</h1>
+<p class="work-subtitle">Luna micro sculpture exhibition “Noah’s Ark”</p>
+<p class="work-year-big">2024</p>
+<div class="work-concept"><h3>Concept</h3><p>A project that imagines making art on the Moon by transporting microscopic sculptures containing animal genetic information and releasing them onto the lunar surface, like a “Noah’s Ark.” It considers the possibilities of lunar art through constraints of transportation cost, weight, and scale.</p></div>
+</div>
+<div class="work-meta">Video Installation / Adobe Premiere Pro</div>
+</div>
+</div>
+</section><section class="sheet work-gallery">
+<div class="gallery-head"><h2>Lunar Micro-sculpture Exhibition “Noah’s Ark”</h2><p class="work-index">IMAGES / 2024</p></div>
+<div class="gallery-grid">
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/noahs-ark/installation-01.webp"/></div><p class="gallery-caption">Installation view</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/noahs-ark/installation-02.webp"/></div><p class="gallery-caption">Installation view</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/noahs-ark/detail-01.webp"/></div><p class="gallery-caption">Detail</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/noahs-ark/detail-02.webp"/></div><p class="gallery-caption">Detail</p></div>
+</div>
+</section><section class="sheet process-sheet"><div class="process-head"><div><h2>Lunar Micro-sculpture Exhibition “Noah’s Ark”</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 04</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>The project began with the question of what could actually be exhibited on the Moon under constraints unlike those on Earth, including transportation cost, weight, and scale.</p><p>It also imagines an unknown intelligence in the future, rather than humans, as its audience, and considers how traces of life that once existed on Earth might remain.</p></section><section class="process-block"><h3>Concept Development</h3><p>The project proposes an unmanned exhibition in which numerous 0.5 mm micro-sculptures containing animal genetic information are carried to the Moon in a satellite modeled after Noah’s Ark and released onto the lunar surface.</p><p>If they are discovered after humanity is gone, the sculptures are intended to function as a memory device for life on Earth.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>Thirty animal species were produced as micro-sculptures, one male and one female of each, for a total of sixty. In March 2024, a concept video was filmed in a lunar-surface test field at the JAXA Space Exploration Innovation Hub. DNA-containing sculptures were produced in June and exhibited in December. In 2025, DNA was embedded in the sculpture gel and a verification test was carried out to identify the animal species from the DNA recovered from the sculptures.</p></section></div></div><div class="process-meta">2024– / Video Installation, Bio-Art / Micro sculpture: 0.5 mm / Cooperation: JAXA, BMF and collaborators</div></section><section class="sheet work-detail">
+<div class="work-detail-head"><p class="work-index">WORK 05 / 2023</p><p class="eyebrow">Installation Art</p></div>
+<div class="work-detail-grid">
+<div class="work-hero"><img alt="" src="assets/images/translate-creatures/hero.webp"/></div>
+<div class="work-copy">
+<div class="work-copy-top">
+<p class="work-type">Installation Art</p>
+<h1 class="work-title">Translating What the Creatures I Lived With Saw.</h1>
+<p class="work-subtitle">Translate the object as seen by the creatures I lived with.</p>
+<p class="work-year-big">2023</p>
+<div class="work-concept"><h3>Concept</h3><p>An installation that imagines how everyday objects may have appeared and what meanings they may have held for the creatures with whom I have lived, translating “things” from each of their perspectives.</p><p>The installation is composed of everyday ready-made objects, including a plastic cabbage food model, an intercom, an aquarium, blocks, a shutter, letters, and memo pads.</p><p>Starting from the possibility that creatures sharing the same space as humans may perceive the same “things” as having entirely different meanings, the work asks whose perception shapes the meaning of an object.</p></div>
+</div>
+<div class="work-meta">4000 × 3000 × 2000 mm / Ready-made objects<br/>Photo: Hana NAKAMURA</div>
+</div>
+</div>
+</section><section class="sheet work-gallery">
+<div class="gallery-head"><h2>Translating What the Creatures I Lived With Saw.</h2><p class="work-index">IMAGES / 2023</p></div>
+<div class="gallery-grid">
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/translate-creatures/installation-01.webp"/></div><p class="gallery-caption">Installation view / Photo: Hana NAKAMURA</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/translate-creatures/detail-01.webp"/></div><p class="gallery-caption">Installation view / Photo: Hana NAKAMURA</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/translate-creatures/detail-02.webp"/></div><p class="gallery-caption">Detail / Photo: Hana NAKAMURA</p></div>
+<div class="gallery-item"><div class="gallery-image"><img alt="" src="assets/images/translate-creatures/detail-03.webp"/></div><p class="gallery-caption">Detail / Photo: Hana NAKAMURA</p></div>
+</div>
+</section><section class="sheet process-sheet"><div class="process-head"><div><h2>Translating What the Creatures I Lived With Saw.</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 05</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>The work began with a thought that emerged from living with many kinds of creatures since childhood: even when looking at the same thing as a human, another creature may recognize it as something with an entirely different meaning.</p><p>For example, to a dog an intercom may not be a machine at all, but an “alarm” signaling that a stranger is arriving.</p></section><section class="process-block"><h3>Concept Development</h3><p>This installation imagines how “things” in a shared living environment may have appeared and what meanings they may have held for the creatures with whom I have lived, translating them into meanings other than human ones.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>Ready-made objects such as a plastic cabbage food model, intercom, aquarium, blocks, shutter, letters, and memo pads were selected and reinterpreted from the viewpoints of particular creatures. Multiple translations were placed in the same space, presenting the shared living environment of humans and other creatures as a collection of different meanings.</p></section></div></div><div class="process-meta">2023 / Installation Art / 4000 × 3000 × 2000 mm / Ready-made objects / Photo: Hana NAKAMURA</div></section><section class="sheet work-detail"><div class="work-detail-head"><div><p class="work-index">WORK 06 / 2023</p><h1 class="work-title work-title--top">Etude to Become an Octopus</h1><p class="work-subtitle">Etude to become an octopus</p></div><p class="eyebrow">Artwork</p></div><div class="work-detail-grid work-detail-grid--image-only"><div class="work-hero"><img alt="Etude to Become an Octopus" src="assets/images/work-covers/octopus-etude.webp"/></div><div class="work-copy"><div class="work-copy-top"><p class="work-year-big">2023</p><div class="work-concept"><h3>Concept</h3><p>The work is composed of a series of études that introduce different movements and sensations into the human body. Rather than creating a finished image of an octopus, it treats the process of approaching a different kind of body as the work itself.</p></div></div></div></div></section><section class="sheet process-sheet"><div class="process-head"><div><h2>Etude to Become an Octopus</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 06</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>This study began from an interest in imagining the perception and movement of an octopus — a body radically different from the human body — from within my own body. Rather than representing an octopus from the outside, it considers actions and devices for “becoming an octopus.”</p></section><section class="process-block"><h3>Concept Development</h3><p>The work is composed of a series of études that introduce different movements and sensations into the human body. Rather than creating a finished image of an octopus, it treats the process of approaching a different kind of body as the work itself.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>A series of prototypes were made using heterogeneous materials and tools, including 3D prints, sculpture, tights worn on the body, shells, a keyboard, an octopus pot, clay, and paper, in order to alter bodily movement and sensation.</p></section></div></div><div class="process-meta">2023 / Performance / 3D print, sculpture / tights, clams, keyboards, octopus pots, clay, paper, etc.</div></section><section class="sheet work-detail"><div class="work-detail-head"><div><p class="work-index">WORK 07 / 2023</p><h1 class="work-title work-title--top">My Appearance as Seen from an Octopus</h1><p class="work-subtitle">My appearance as seen from an octopus</p></div><p class="eyebrow">Artwork</p></div><div class="work-detail-grid work-detail-grid--image-only"><div class="work-hero"><img alt="My Appearance as Seen from an Octopus" src="assets/images/work-covers/pseudo-octopus.webp"/></div><div class="work-copy"><div class="work-copy-top"><p class="work-year-big">2023</p><div class="work-concept"><h3>Concept</h3><p>The work expresses “a human as seen by an octopus” not by reproducing the human figure as it is, but by translating its movement and form according to a different set of rules.</p></div></div></div></div></section><section class="sheet process-sheet"><div class="process-head"><div><h2>My Appearance as Seen from an Octopus</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 07</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>This work was made as an attempt to imagine how the human figure might appear from the perspective of an octopus, a being with a body radically different from ours.</p></section><section class="process-block"><h3>Concept Development</h3><p>The work expresses “a human as seen by an octopus” not by reproducing the human figure as it is, but by translating its movement and form according to a different set of rules.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>Rubber, motors, 3D-printed parts, 4WD tracks, and other components were combined through electronics and sculptural fabrication to prototype devices and movements that transform the image of the human body.</p></section></div></div><div class="process-meta">2023 / electronic work / rubber, motors, 3D printing, 4WD lanes</div></section><section class="sheet work-detail"><div class="work-detail-head"><div><p class="work-index">WORK 08 / 2023</p><h1 class="work-title work-title--top">Orbital Font</h1><p class="work-subtitle">Orbital font</p></div><p class="eyebrow">Artwork</p></div><div class="work-detail-grid work-detail-grid--image-only"><div class="work-hero"><img alt="Orbital Font" src="assets/images/work-covers/orbital-font.webp"/></div><div class="work-copy"><div class="work-copy-top"><p class="work-year-big">2023</p><div class="work-concept"><h3>Concept</h3><p>“Orbital Font” extracts lines that appear alphabet-like when three-dimensional orbital trajectories are viewed in two dimensions, and reconstructs them as a type system from A to Z. By changing viewpoint, the work discovers different forms within familiar data.</p></div></div></div></div></section><section class="sheet process-sheet"><div class="process-head"><div><h2>Orbital Font</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 08</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>The orbits of the Sun, Earth, Moon, and artificial satellites exist in three dimensions. When projected onto a two-dimensional screen and viewed from different angles, unexpected line forms appear.</p></section><section class="process-block"><h3>Concept Development</h3><p>“Orbital Font” extracts lines that appear alphabet-like when three-dimensional orbital trajectories are viewed in two dimensions, and reconstructs them as a type system from A to Z. By changing viewpoint, the work discovers different forms within familiar data.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>Using Orbit-Drawer, a general-purpose orbital drawing tool developed by the Orbital Art Laboratory, orbital data were observed from a variety of viewpoints and angles to extract forms readable as letters. The resulting characters were catalogued and developed across media including fabric.</p></section></div></div><div class="process-meta">2023 / Orbital data visualization / Orbit-Drawer / cloth</div></section><section class="sheet work-detail"><div class="work-detail-head"><div><p class="work-index">WORK 09 / 2021</p><h1 class="work-title work-title--top">THE Home PLANET</h1><p class="work-subtitle">Archive</p></div><p class="eyebrow">Archive</p></div><div class="work-detail-grid work-detail-grid--image-only"><div class="work-hero"><img alt="THE Home PLANET" src="assets/images/work-covers/home-planet.webp"/></div><div class="work-copy"><div class="work-copy-top"><p class="work-year-big">2021</p><div class="work-concept"><h3>Concept</h3><p>A work that outputs the form of the Van Allen belts surrounding Earth as a three-dimensional object, translating the condition of being “protected by something invisible” into a tangible form.</p></div></div></div></div></section><section class="sheet process-sheet"><div class="process-head"><div><h2>THE Home PLANET</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 09</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>Invisible environments and structures surround Earth and affect the conditions of our lives. The work was developed while searching for a bodily way to perceive this invisible space environment.</p></section><section class="process-block"><h3>Concept Development</h3><p>A work that outputs the form of the Van Allen belts surrounding Earth as a three-dimensional object, translating the condition of being “protected by something invisible” into a tangible form.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>Three-dimensional data were created from the form of the Van Allen belts and output as an object approximately 20 cm in size using a 3D printer and 3D milling machine. Wood and fabricated parts were combined to present an invisible space environment as a physical object.</p></section></div></div><div class="process-meta">2021 / Sculpture / approx. 20 cm / 3D printer, 3D cutting machine / stereolithography filament, wood</div></section><section class="sheet work-detail"><div class="work-detail-head"><div><p class="work-index">WORK 10 / 2022</p><h1 class="work-title work-title--top">Where Are We?</h1><p class="work-subtitle">Archive</p></div><p class="eyebrow">Archive</p></div><div class="work-detail-grid work-detail-grid--image-only"><div class="work-hero"><img alt="Where Are We?" src="assets/images/work-covers/where-are-we.webp"/></div><div class="work-copy"><div class="work-copy-top"><p class="work-year-big">2021–22</p><div class="work-concept"><h3>Concept</h3><p>Using stellar data from the Hipparcos satellite, this work converts the distances between Earth and stars into sound. It translates cosmic distances that are otherwise encountered only as numbers into a temporal and auditory experience.</p></div></div></div></div></section><section class="sheet process-sheet"><div class="process-head"><div><h2>Where Are We?</h2></div><p class="work-index">BACKGROUND / PROCESS / WORK 10</p></div><div class="process-grid"><div class="process-col"><section class="process-block"><h3>Background</h3><p>The immense distances of space are difficult to understand directly through human bodily perception. By translating astronomical values into another sensory form, the work attempts to reconsider where we are in the universe.</p></section><section class="process-block"><h3>Concept Development</h3><p>Using stellar data from the Hipparcos satellite, this work converts the distances between Earth and stars into sound. It translates cosmic distances that are otherwise encountered only as numbers into a temporal and auditory experience.</p></section></div><div class="process-col"><section class="process-block"><h3>Production Process</h3><p>Distance information between stars and Earth was taken from Hipparcos satellite data and converted into sound using Processing. By making differences in the data audible, the work presents a relationship between cosmic scale and our present location.</p></section></div></div><div class="process-meta">2022 / Data-based work / Processing / Hipparcos star data</div></section>
+<div class="portfolio-bottom-back"><a href="index.html#works">← Works</a></div>
+</body>
+</html>
