@@ -1,0 +1,83 @@
+/* Exhibition and media thumbnails: retain the original CV reading hierarchy. */
+.cv-page-v2 .cv-entry-with-posters {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(16px,3vw,42px);
+  align-items:start;
+}
+.cv-entry-copy {min-width:0;overflow-wrap:anywhere}
+.cv-page-v2 .cv-entry-posters {
+  display:flex; align-items:flex-start; justify-content:flex-end;
+  gap:8px; max-width:230px;
+}
+.cv-page-v2 .cv-entry .cv-poster {
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  margin:0; border:0; min-width:0; cursor:zoom-in;
+}
+.cv-poster img {
+  display:block; width:auto; height:auto;
+  max-width:110px; max-height:148px; object-fit:contain;
+  border:1px solid #e3e3e3;
+}
+.cv-poster:only-child img {max-width:158px; max-height:158px;}
+.cv-poster-photo:only-child img,.cv-poster-work:only-child img,.cv-poster-installation:only-child img {
+  max-width:180px; max-height:122px;
+}
+.cv-poster:hover img,.cv-poster:focus-visible img {outline:1px solid #777;outline-offset:2px}
+.cv-poster-label {font-size:10px;line-height:1.3;color:#777;text-align:center}
+.cv-image-dialog {
+  box-sizing:border-box; border:0; background:#fff; color:#171717;
+  max-width:calc(100vw - 30px); width:min(920px,calc(100vw - 30px));
+  max-height:calc(100dvh - 28px); padding:18px 20px; overflow:auto; margin:auto;
+}
+.cv-image-dialog::backdrop {background:rgba(0,0,0,.72)}
+.cv-image-top {display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:12px}
+.cv-image-top h2 {font-size:15px;line-height:1.55;font-weight:500;margin:0}
+.cv-image-close,.cv-image-nav {
+  color:#222;background:white;border:1px solid #ccc;cursor:pointer;
+  min-height:36px;padding:6px 12px;white-space:nowrap;font:inherit; font-size:12px;
+}
+.cv-image-close{font-size:24px;line-height:1;min-width:36px;padding:4px 8px}
+.cv-image-frame {display:flex;justify-content:center;align-items:center}
+.cv-image-frame img {width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain;display:block}
+.cv-image-bottom{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.cv-image-details{flex:1;min-width:0;text-align:center;line-height:1.5;font-size:12px}
+.cv-image-details small{display:block;color:#666;font-size:10px;overflow-wrap:anywhere}
+.cv-image-nav[hidden]{display:none}
+@media(max-width:900px){
+  .cv-poster img{max-width:86px;max-height:120px}
+  .cv-poster:only-child img{max-width:132px;max-height:132px}
+  .cv-poster-photo:only-child img,.cv-poster-work:only-child img,.cv-poster-installation:only-child img{max-width:145px;max-height:100px}
+}
+@media(max-width:540px){
+  .cv-page-v2 .cv-entry-with-posters{grid-template-columns:minmax(0,1fr);gap:14px}
+  .cv-page-v2 .cv-entry-posters{justify-content:flex-start;max-width:100%}
+  .cv-poster img{max-width:116px;max-height:142px}
+  .cv-image-dialog{padding:12px}
+  .cv-image-frame img{max-height:calc(100dvh - 200px)}
+}
+@media print {
+  .cv-image-dialog{display:none!important}
+  .cv-poster img{max-width:20mm;max-height:25mm}
+  .cv-poster:only-child img{max-width:28mm;max-height:24mm}
+  .cv-page-v2 .cv-entry-with-posters{break-inside:avoid}
+}
+
+/* Keep the paired flyer sides together; existing installation image below. */
+.cv-page-v2 .cv-entry-posters-three {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  justify-items:center;
+}
+.cv-page-v2 .cv-entry-posters-three .cv-poster img {
+  max-width:100%;
+}
+.cv-page-v2 .cv-entry-posters-three .cv-poster-installation {
+  grid-column:1/-1; justify-self:stretch;
+}
+.cv-page-v2 .cv-entry-posters-three .cv-poster-installation img {
+  max-width:min(100%,180px);max-height:100px;
+}
+@media(max-width:540px) {
+ .cv-page-v2 .cv-entry-posters-three {max-width:240px}
+}
