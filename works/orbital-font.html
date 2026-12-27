@@ -1,14 +1,110 @@
 <!DOCTYPE html>
 
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>軌道フォント — nene</title><link href="../assets/css/style.css" rel="stylesheet"/></head>
-<body class="work-page">
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>軌道フォント — nene</title><link href="../assets/css/style.css" rel="stylesheet"/><style>
+.orbital-font-page .orbital-gallery { padding: 0 4vw clamp(48px, 8vw, 112px); margin: clamp(30px, 5vw, 72px) 0 0; }
+.orbital-font-page .orbital-gallery .work-gallery-heading { margin-bottom: clamp(20px, 3vw, 36px); }
+.orbital-font-page .orbital-gallery figure { margin: 0 0 clamp(28px, 5vw, 72px); }
+.orbital-font-page .orbital-gallery figure:last-child { margin-bottom: 0; }
+.orbital-font-page .orbital-gallery img { display:block; width:100%; height:auto; max-width:100%; }
+.orbital-font-page .orbital-gallery a { display:block; }
+@media(max-width:760px) { .orbital-font-page .orbital-gallery { padding-inline:20px; } }
+
+.orbital-font-page .orbital-concept { padding: clamp(36px,5vw,76px) 4vw clamp(60px,8vw,120px); color:var(--ink,#111); font-size:clamp(14px,1.15vw,17px); line-height:1.95; }
+.orbital-font-page .orbital-concept section + section { margin-top:clamp(64px,8vw,120px); }
+.orbital-font-page .orbital-concept h2 { margin:0 0 24px; font-size:clamp(21px,2.1vw,31px); font-weight:600; line-height:1.5; letter-spacing:0; }
+.orbital-font-page .orbital-concept h3 { margin:0 0 12px; font-size:clamp(15px,1.25vw,19px); font-weight:600; line-height:1.65; }
+.orbital-font-page .orbital-concept p { margin:0 0 1.15em; }
+.orbital-font-page .orbital-intro { max-width:850px; }
+.orbital-font-page .orbital-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:clamp(28px,5vw,76px); }
+.orbital-font-page .orbital-grid > * { min-width:0; }
+.orbital-font-page .orbital-concept figure { margin:0; }
+.orbital-font-page .orbital-concept figure a { display:block; }
+.orbital-font-page .orbital-concept img { display:block; width:100%; height:auto; max-width:100%; }
+.orbital-font-page .orbital-concept figcaption { margin-top:12px; color:var(--muted,#6d6d6d); font-size:clamp(12px,.92vw,14px); line-height:1.65; }
+.orbital-font-page .orbital-concept .orbital-link { text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
+.orbital-font-page .orbital-role { font-weight:600; }
+.orbital-font-page .orbital-media-entry + .orbital-media-entry { margin-top:38px; padding-top:32px; border-top:1px solid var(--line,#ddd); }
+.orbital-font-page .orbital-date { color:var(--muted,#6d6d6d); font-size:13px; }
+@media(max-width:760px) {
+ .orbital-font-page .orbital-concept { padding-inline:20px; }
+ .orbital-font-page .orbital-grid { grid-template-columns:1fr; gap:22px; }
+ .orbital-font-page .orbital-concept h2 { margin-bottom:16px; }
+}
+@media print {
+ .orbital-font-page .work-story .work-tab-panels { display:block !important; }
+ .orbital-font-page .orbital-concept section, .orbital-font-page .orbital-gallery figure { break-inside:avoid; }
+}
+
+.orbital-font-page .orbital-exhibition-hero { margin-top:clamp(24px,3vw,40px); }
+.orbital-font-page .orbital-exhibition-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2.2vw,32px); margin-top:clamp(16px,2.2vw,32px); }
+.orbital-font-page .orbital-exhibition-details figure { min-width:0; }
+@media(max-width:760px) {
+ .orbital-font-page .orbital-exhibition-details { grid-template-columns:1fr; }
+}
+@media print {
+ .orbital-font-page .orbital-exhibition { break-inside:auto!important; }
+ .orbital-font-page .orbital-exhibition figure { break-inside:avoid; }
+}
+
+.orbital-font-page .orbital-process { margin-top:clamp(36px,4.5vw,64px) !important; }
+.orbital-font-page .orbital-process-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,2vw,30px); }
+.orbital-font-page .orbital-process-grid figure { min-width:0; }
+.orbital-font-page .orbital-process-grid figcaption { font-size:clamp(12px,.98vw,15px); line-height:1.75; margin-top:12px; color:var(--muted,#6d6d6d); }
+.orbital-font-page .orbital-process-grid figcaption strong { display:block; color:var(--ink,#111); font-size:clamp(13px,1.05vw,16px); font-weight:600; margin-bottom:5px; }
+.orbital-font-page .orbital-process-grid figcaption span { display:block; }
+@media(max-width:1000px) {
+ .orbital-font-page .orbital-process-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 18px; }
+}
+@media(max-width:420px) {
+ .orbital-font-page .orbital-process-grid { gap:20px 12px; }
+}
+.orbital-font-page .orbital-concept .orbital-process-overview { max-width:850px; margin:0 0 clamp(24px,3vw,42px); }
+.orbital-font-page .orbital-concept .orbital-lab-logo { box-sizing:border-box; border:1px solid #dedede; }
+</style></head>
+<body class="work-page orbital-font-page">
 <header class="site-header"><a class="brand" href="../index.html">nene</a><nav aria-label="Primary" class="nav"><a href="../index.html#works">Works</a><a href="../about.html">Interest Map</a><a href="../cv.html">CV</a><a class="print-link" href="../portfolio.html">PDF</a><span aria-label="Language" class="language-switcher"><button class="lang-button" data-lang="ja" type="button">JP</button><button class="lang-button" data-lang="en" type="button">EN</button><button class="lang-button" data-lang="zh" type="button">CH</button></span></nav></header>
-<main class="work-main work-story"><section class="work-titlebar"><div class="work-titlebar-copy"><div><p class="eyebrow">Artwork</p><h1>軌道フォント</h1><p class="work-en">Orbital font</p><p class="work-year">2023</p></div></div><div aria-label="Work page view" class="work-view-tabs" role="tablist"><button aria-controls="work-panel-image" aria-selected="true" class="work-view-tab is-active" data-work-tab="image" role="tab" type="button">IMAGE</button></div></section>
+<main class="work-main work-story"><section class="work-titlebar"><div class="work-titlebar-copy"><div><p class="eyebrow">Artwork</p><h1>軌道フォント</h1><p class="work-en">Orbital font</p><p class="work-year">2023</p></div></div><div aria-label="Work page view" class="work-view-tabs" role="tablist"><button aria-controls="work-panel-image" aria-selected="true" class="work-view-tab is-active" data-work-tab="image" role="tab" type="button">IMAGE</button><button aria-controls="work-panel-concept" aria-selected="false" class="work-view-tab" data-work-tab="concept" role="tab" type="button">CONCEPT</button></div></section>
 <div class="work-tab-panels" data-work-tabs=""><div class="work-tab-panel work-image-panel is-active" data-work-panel="image" id="work-panel-image" role="tabpanel">
-<section aria-label="軌道フォント hero image" class="print-sheet work-cover-sheet"><img alt="軌道フォント" class="work-photo work-cover-image" src="../assets/images/work-covers/orbital-font.webp"/></section>
-
-
-
+<section class="work-gallery-group orbital-gallery" aria-label="軌道フォントの制作資料"><h2 class="work-gallery-heading">Orbital Alphabet</h2>
+<figure><a href="../assets/images/orbital-font/orbit-traced.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/orbit-traced.webp" alt="軌道描画画面とトレースの一覧" width="2048" height="1448" decoding="async" loading="lazy"/></a></figure>
+<figure><a href="../assets/images/orbital-font/orbit-letter-comparison.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/orbit-letter-comparison.webp" alt="軌道の線とアルファベットの対応" width="2048" height="1447" decoding="async" loading="lazy"/></a></figure>
+<figure><a href="../assets/images/orbital-font/orbit-traces.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/orbit-traces.webp" alt="抽出した軌道の線" width="2048" height="1448" decoding="async" loading="lazy"/></a></figure>
+<figure><a href="../assets/images/orbital-font/orbit-alphabet.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/orbit-alphabet.webp" alt="軌道フォントのアルファベット表" width="2048" height="1448" decoding="async" loading="lazy"/></a></figure>
+</section>
+<div class="work-image-endnav" style="padding-inline:4vw"><button data-jump-concept type="button">CONCEPT →</button></div>
 </div>
+
+<div class="work-tab-panel work-concept-panel" data-work-panel="concept" id="work-panel-concept" role="tabpanel" hidden>
+<div class="orbital-concept">
+<section class="orbital-intro"><h2 data-orbital-copy="intro-title">宇宙の軌道から、文字を見つける。</h2><p data-orbital-copy="intro">JAXA宇宙科学研究所（ISAS）の軌道設計者とアーティストによる共同制作プロジェクトに参加。宇宙機や天体の三次元軌道をさまざまな角度から観察し、宇宙空間に描かれる巨大なアルファベットを見出す作品《軌道フォント》を制作。画面上では小さなアルファベットであるが、その線は、人工衛星や天体が宇宙空間を移動する軌跡である。</p><p data-orbital-copy="concept-scale-end">本作品は、広大な宇宙から途方もなく大きなアルファベットを見つけ出す試みである。</p><p data-orbital-copy="intro-media">また、研究会のロゴデザインも担当した。制作活動はJAXA宇宙科学研究所のインタビュー記事に掲載され、BSよしもとのテレビ番組でも取材を受けた。</p></section>
+<section class="orbital-process"><h2 data-orbital-copy="process-title">制作過程</h2><p data-orbital-copy="process-overview" class="orbital-process-overview">軌道の3D可視化ツール「Orbit-Drawer」で視点を変えながら、画面上でアルファベットに見える軌道を探す。抽出した字形を整理し、AからZまでの軌道フォントを完成させる。</p><div class="orbital-process-grid"><figure><a href="../assets/images/orbital-font/orbit-traced.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/orbit-traced.webp" alt="1｜軌道から文字を見つける" width="2048" height="1448" decoding="async" loading="lazy"/></a><figcaption><strong data-orbital-copy="step1-title">1｜軌道から文字を見つける</strong></figcaption></figure><figure><a href="../assets/images/orbital-font/orbit-letter-comparison.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/orbit-letter-comparison.webp" alt="2｜文字の形を抽出する" width="2048" height="1447" decoding="async" loading="lazy"/></a><figcaption><strong data-orbital-copy="step2-title">2｜文字の形を抽出する</strong></figcaption></figure><figure><a href="../assets/images/orbital-font/orbit-traces.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/orbit-traces.webp" alt="3｜文字として抽出した軌道部分" width="2048" height="1448" decoding="async" loading="lazy"/></a><figcaption><strong data-orbital-copy="step3-title">3｜文字として抽出した軌道部分</strong></figcaption></figure><figure><a href="../assets/images/orbital-font/orbit-alphabet.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/orbit-alphabet.webp" alt="4｜アルファベットの完成" width="2048" height="1448" decoding="async" loading="lazy"/></a><figcaption><strong data-orbital-copy="step4-title">4｜アルファベットの完成</strong></figcaption></figure></div></section>
+<section class="orbital-grid"><div><h2 data-orbital-copy="lab-title">軌道芸術研究会</h2><p data-orbital-copy="lab">宇宙科学・工学の研究者とアーティストが協働し、宇宙の軌道を新たな視点から捉えるための可視化表現を探究するプロジェクト。</p><p data-orbital-copy="role" class="orbital-role">担当：軌道フォントの制作、研究会ロゴのデザイン</p><p data-orbital-copy="logo-text">ロゴも、軌道の中に見つけたイニシャルの形をトレースしてデザインした。</p><a data-orbital-copy="lab-link" class="orbital-link" href="https://oal.artsat.jp/" target="_blank" rel="noopener">軌道芸術研究会 公式サイト</a><br/><a class="orbital-link" href="https://orbital-drawer.vercel.app/" target="_blank" rel="noopener">Orbit Drawer ↗</a></div><figure><a href="../assets/images/orbital-font/orbital-art-lab-icon.webp" target="_blank" rel="noopener"><img class="orbital-lab-logo" src="../assets/images/orbital-font/orbital-art-lab-icon.webp" alt="Orbital Art Labのロゴ" width="2048" height="1448" decoding="async" loading="lazy"/></a><figcaption data-orbital-copy="logo-cap">軌道芸術研究会ロゴ｜デザイン：古山寧々</figcaption></figure></section>
+
+
+<section class="orbital-exhibition" id="exhibition">
+<h2 data-orbital-copy="exhibition-title">展示記録</h2>
+<h3 data-orbital-copy="exhibition-name">宇宙デザイン会議</h3>
+<p class="orbital-date"><time datetime="2023-12-16">2023.12.16</time><br/><span data-orbital-copy="exhibition-location">東京大学駒場第二キャンパス</span></p>
+<p><a class="orbital-link" href="https://uchukaigi2023.peatix.com/?lang=ja" target="_blank" rel="noopener">Website ↗</a></p>
+<div class="orbital-exhibition-hero"><figure><a href="../assets/images/orbital-font/exhibition-overview.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/exhibition-overview.webp" alt="宇宙デザイン会議の展示全景" width="2048" height="1536" decoding="async" loading="lazy"/></a></figure></div>
+<div class="orbital-exhibition-details"><figure><a href="../assets/images/orbital-font/exhibition-alphabet.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/exhibition-alphabet.webp" alt="窓辺に展示した軌道フォントのアルファベット表" width="2048" height="1536" decoding="async" loading="lazy"/></a></figure><figure><a href="../assets/images/orbital-font/exhibition-monitor.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/exhibition-monitor.webp" alt="軌道描画ツールのモニターとパネル展示" width="2048" height="1536" decoding="async" loading="lazy"/></a></figure><figure><a href="../assets/images/orbital-font/exhibition-comparison.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/exhibition-comparison.webp" alt="軌道図と字形を対応させた展示パネル" width="2048" height="1536" decoding="async" loading="lazy"/></a></figure><figure><a href="../assets/images/orbital-font/exhibition-wall.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/exhibition-wall.webp" alt="壁面の軌道図パネルとモニターの展示風景" width="2048" height="1536" decoding="async" loading="lazy"/></a></figure></div>
+</section>
+<section><h2 data-orbital-copy="media-title">インタビュー・メディア掲載</h2><div class="orbital-grid orbital-media-entry"><div><p data-orbital-copy="jaxa-date" class="orbital-date">JAXA 宇宙科学研究所｜2023年12月27日</p><h3 data-orbital-copy="jaxa-title">ISAS × 芸術　アーティストと探る宇宙科学のビジュアライズ！</h3><a data-orbital-copy="jaxa-link" class="orbital-link" href="https://www.isas.jaxa.jp/home/research-portal/people/isas-cross/2023/1227/" target="_blank" rel="noopener">インタビュー記事を読む</a></div><figure><a href="../assets/images/orbital-font/jaxa-interview.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/jaxa-interview.webp" alt="軌道芸術研究会のメンバーの集合写真" width="1544" height="1052" decoding="async" loading="lazy"/></a><figcaption data-orbital-copy="jaxa-cap">軌道芸術研究会のメンバー｜JAXA宇宙科学研究所 インタビュー記事</figcaption></figure></div><div class="orbital-grid orbital-media-entry"><div><p data-orbital-copy="tv-date" class="orbital-date">BSよしもと｜2023年10月22日放送（第38回）</p><h3 data-orbital-copy="tv-title">開運リフレッシュバラエティ「自転車でイイとこ行ってみよう！」</h3><p data-orbital-copy="tv">藤本淳史さんと黒ラブ教授が多摩美術大学を訪れ、軌道芸術研究会の活動を取材。</p><a data-orbital-copy="tv-link" class="orbital-link" href="https://bsy.co.jp/programs/by0000016180?page=7" target="_blank" rel="noopener">番組公式サイト</a></div><figure><a href="../assets/images/orbital-font/bs-yoshimoto.webp" target="_blank" rel="noopener"><img src="../assets/images/orbital-font/bs-yoshimoto.webp" alt="BSよしもとの番組で紹介された軌道芸術研究会" width="2048" height="1138" decoding="async" loading="lazy"/></a><figcaption data-orbital-copy="tv-cap">軌道芸術研究会の取材風景｜BSよしもと 番組放送画面</figcaption></figure></div></section>
+</div></div>
 </div></main>
-<footer class="site-footer"><a href="../index.html#works">← Works</a><p>© nene</p></footer><script src="../assets/js/main.js"></script></body></html>
+<footer class="site-footer"><a href="../index.html#works">← Works</a><p>© nene</p></footer><script src="../assets/js/main.js"></script><script>
+(() => {
+  const copy = {"intro-title": ["宇宙の軌道から、文字を見つける。", "Finding letters in the orbits of space.", "在宇宙轨道中寻找文字。"], "intro": ["JAXA宇宙科学研究所（ISAS）の軌道設計者とアーティストによる共同制作プロジェクトに参加。宇宙機や天体の三次元軌道をさまざまな角度から観察し、宇宙空間に描かれる巨大なアルファベットを見出す作品《軌道フォント》を制作。画面上では小さなアルファベットであるが、その線は、人工衛星や天体が宇宙空間を移動する軌跡である。", "I participated in a collaborative project between artists and orbit designers at JAXA’s Institute of Space and Astronautical Science (ISAS). By observing the three-dimensional orbits of spacecraft and celestial bodies from various angles, I created Orbital Font, a work that discovers giant letters of the alphabet traced in outer space. Although the letters appear small on the screen, the lines trace the paths of satellites and celestial bodies moving through outer space.", "参与了日本宇宙航空研究开发机构（JAXA）宇宙科学研究所（ISAS）的轨道设计人员与艺术家共同开展的创作项目。我从不同角度观察航天器和天体的三维轨道，创作了从宇宙空间中寻找巨大字母轨迹的作品《轨道字体》。画面上虽然是小小的字母，但这些线条记录了人造卫星与天体在宇宙空间中运动的轨迹。"], "lab-title": ["軌道芸術研究会", "Orbital Art Lab", "轨道艺术研究会"], "lab": ["宇宙科学・工学の研究者とアーティストが協働し、宇宙の軌道を新たな視点から捉えるための可視化表現を探究するプロジェクト。", "A collaborative project between space scientists, engineers and artists exploring ways to visualize and perceive orbits from new perspectives.", "由空间科学、工程研究人员与艺术家合作的项目，探索从新视角感知宇宙轨道的可视化表达。"], "role": ["担当：軌道フォントの制作、研究会ロゴのデザイン", "My role: orbital font creation and Orbital Art Lab logo design.", "本人负责：轨道字体制作、研究会标志设计。"], "logo-text": ["ロゴも、軌道の中に見つけたイニシャルの形をトレースしてデザインした。", "I also designed the lab’s logo by tracing shapes resembling its initials found in the orbital paths.", "研究会标志也是通过描摹轨道中形似名称首字母的轨迹而设计的。"], "lab-link": ["軌道芸術研究会 公式サイト", "Orbital Art Lab — official website", "轨道艺术研究会官方网站"], "logo-cap": ["軌道芸術研究会ロゴ｜デザイン：古山寧々", "Orbital Art Lab logo | Design: Nene Koyama", "轨道艺术研究会标志｜设计：古山宁宁"], "process-title": ["制作過程", "Process", "制作过程"], "media-title": ["インタビュー・メディア掲載", "Interviews / Media", "访谈／媒体报道"], "jaxa-date": ["JAXA 宇宙科学研究所｜2023年12月27日", "JAXA Institute of Space and Astronautical Science | December 27, 2023", "JAXA 宇宙科学研究所｜2023年12月27日"], "jaxa-title": ["ISAS × 芸術　アーティストと探る宇宙科学のビジュアライズ！", "ISAS × Art: Exploring visualization in space science with artists", "ISAS × 艺术：与艺术家探索空间科学可视化"], "jaxa-link": ["インタビュー記事を読む", "Read the interview", "阅读访谈"], "tv-date": ["BSよしもと｜2023年10月22日放送（第38回）", "BS Yoshimoto | October 22, 2023 (Episode 38)", "BS 吉本｜2023年10月22日播出（第38集）"], "tv-title": ["開運リフレッシュバラエティ「自転車でイイとこ行ってみよう！」", "Cycling variety show: Jitensha de Ii Toko Itte Miyou!", "自行车综艺节目《自転車でイイとこ行ってみよう！》"], "tv": ["藤本淳史さんと黒ラブ教授が多摩美術大学を訪れ、軌道芸術研究会の活動を取材。", "Atsushi Fujimoto and Professor Kurolove visited Tama Art University and reported on Orbital Art Lab.", "藤本淳史与黑爱教授访问多摩美术大学，采访了轨道艺术研究会的活动。"], "tv-link": ["番組公式サイト", "Official program website", "节目官方网站"], "tv-cap": ["軌道芸術研究会の取材風景｜BSよしもと 番組放送画面", "Orbital Art Lab interview | BS Yoshimoto broadcast still", "轨道艺术研究会采访现场｜BS 吉本节目画面"], "exhibition-title": ["展示記録", "Exhibition", "展览记录"], "exhibition-name": ["宇宙デザイン会議", "Space Design Conference", "宇宙设计会议"], "exhibition-location": ["東京大学駒場第二キャンパス", "The University of Tokyo, Komaba II Campus", "东京大学驹场第二校区"], "step1-title": ["1｜軌道から文字を見つける", "1 | Find letters in orbital paths", "1｜在轨道中寻找字母"], "step2-title": ["2｜文字の形を抽出する", "2 | Extract the letterforms", "2｜提取字形"], "step3-title": ["3｜文字として抽出した軌道部分", "3 | Orbital segments extracted as letters", "3｜提取为字母的轨道片段"], "step4-title": ["4｜アルファベットの完成", "4 | Complete the alphabet", "4｜完成字母表"], "jaxa-cap": ["軌道芸術研究会のメンバー｜JAXA宇宙科学研究所 インタビュー記事", "Orbital Art Lab members | JAXA ISAS interview", "轨道艺术研究会成员｜JAXA 宇宙科学研究所访谈"], "concept-scale-end": ["本作品は、広大な宇宙から途方もなく大きなアルファベットを見つけ出す試みである。", "This work is an attempt to discover unimaginably large letters of the alphabet in the vastness of space.", "本作品尝试从浩瀚宇宙中寻找大得难以想象的字母。"], "intro-media": ["また、研究会のロゴデザインも担当した。制作活動はJAXA宇宙科学研究所のインタビュー記事に掲載され、BSよしもとのテレビ番組でも取材を受けた。", "I also designed the lab’s logo. The creative process was featured in an interview published by JAXA ISAS and covered by a BS Yoshimoto television program.", "我也负责研究会标志的设计。创作活动刊载于JAXA宇宙科学研究所的访谈文章，也受到BS吉本电视节目的采访报道。"], "process-overview": ["軌道の3D可視化ツール「Orbit-Drawer」で視点を変えながら、画面上でアルファベットに見える軌道を探す。抽出した字形を整理し、AからZまでの軌道フォントを完成させる。", "Using the 3D orbit visualization tool Orbit-Drawer, I change the viewpoint to find trajectories that resemble letters on the screen. I organize the extracted letterforms into a complete orbital alphabet from A to Z.", "使用三维轨道可视化工具 Orbit-Drawer，改变视角，在屏幕上寻找形似字母的轨迹。整理提取的字形，完成从 A 到 Z 的轨道字母表。"]};
+  const apply = () => {
+    const lang = document.documentElement.lang;
+    const index = lang === 'en' ? 1 : lang.startsWith('zh') ? 2 : 0;
+    document.querySelectorAll('[data-orbital-copy]').forEach(el => {
+      const values = copy[el.dataset.orbitalCopy];
+      if (values) el.textContent = values[index];
+    });
+  };
+  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.querySelectorAll('.lang-button').forEach(btn=>btn.addEventListener('click',apply));
+  apply();
+})();
+</script></body></html>
