@@ -81,3 +81,70 @@
 @media(max-width:540px) {
  .cv-page-v2 .cv-entry-posters-three {max-width:240px}
 }
+
+/* Larger exhibition flyers, original aspect ratio and balanced text column. */
+@media screen {
+  .cv-page-v2 .cv-entry-flyers {
+    grid-template-columns:minmax(0,1fr) minmax(0,min(44%,237px));
+  }
+  .cv-page-v2 .cv-entry-flyers-pair {
+    grid-template-columns:minmax(0,1fr) minmax(0,min(50%,350px));
+  }
+  .cv-page-v2 .cv-entry-flyers .cv-entry-posters {
+    width:100%; max-width:350px; gap:12px; justify-content:flex-end;
+  }
+  .cv-page-v2 .cv-entry-flyers .cv-poster {
+    max-width:165px; flex:0 1 auto;
+  }
+  .cv-page-v2 .cv-entry-flyers .cv-poster img {
+    max-width:100%; max-height:222px;
+  }
+  .cv-page-v2 .cv-entry-flyers .cv-poster:only-child {
+    max-width:237px;
+  }
+  .cv-page-v2 .cv-entry-flyers .cv-poster:only-child img {
+    max-width:100%; max-height:237px;
+  }
+}
+@media screen and (max-width:900px) {
+  .cv-page-v2 .cv-entry-flyers .cv-poster {max-width:129px}
+  .cv-page-v2 .cv-entry-flyers .cv-poster img {max-height:180px}
+  .cv-page-v2 .cv-entry-flyers .cv-poster:only-child {max-width:198px}
+  .cv-page-v2 .cv-entry-flyers .cv-poster:only-child img {max-height:198px}
+}
+@media screen and (max-width:760px) {
+  .cv-page-v2 .cv-entry-flyers {grid-template-columns:minmax(0,1fr);gap:18px}
+  .cv-page-v2 .cv-entry-flyers .cv-entry-posters {justify-content:flex-start}
+}
+
+/* Research, workshops and interviews: 1.5x single-image thumbnails. */
+@media screen {
+  .cv-page-v2 :is([aria-labelledby="research-heading"],[aria-labelledby="workshops-heading"],[aria-labelledby="interviews-heading"]) .cv-entry-with-posters {
+    grid-template-columns:minmax(0,1fr) minmax(0,min(44%,270px));
+  }
+  .cv-page-v2 :is([aria-labelledby="research-heading"],[aria-labelledby="workshops-heading"],[aria-labelledby="interviews-heading"]) .cv-entry-posters {
+    width:100%;max-width:270px;min-width:0;
+  }
+  .cv-page-v2 :is([aria-labelledby="research-heading"],[aria-labelledby="workshops-heading"],[aria-labelledby="interviews-heading"]) .cv-poster:only-child {
+    max-width:100%;
+  }
+  .cv-page-v2 :is([aria-labelledby="research-heading"],[aria-labelledby="workshops-heading"],[aria-labelledby="interviews-heading"]) .cv-poster:only-child img {
+    max-width:100%;max-height:183px;
+  }
+}
+@media screen and (max-width:900px) {
+  .cv-page-v2 :is([aria-labelledby="research-heading"],[aria-labelledby="workshops-heading"],[aria-labelledby="interviews-heading"]) .cv-entry-posters {
+    max-width:217.5px;
+  }
+  .cv-page-v2 :is([aria-labelledby="research-heading"],[aria-labelledby="workshops-heading"],[aria-labelledby="interviews-heading"]) .cv-poster:only-child img {
+    max-height:150px;
+  }
+}
+@media screen and (max-width:760px) {
+  .cv-page-v2 :is([aria-labelledby="research-heading"],[aria-labelledby="workshops-heading"],[aria-labelledby="interviews-heading"]) .cv-entry-with-posters {
+    grid-template-columns:minmax(0,1fr);gap:18px;
+  }
+  .cv-page-v2 :is([aria-labelledby="research-heading"],[aria-labelledby="workshops-heading"],[aria-labelledby="interviews-heading"]) .cv-entry-posters {
+    justify-content:flex-start;
+  }
+}
