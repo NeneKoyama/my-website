@@ -148,3 +148,13 @@
     justify-content:flex-start;
   }
 }
+
+/* Design credits below the thumbnail or both sides of a flyer. */
+.cv-page-v2 .cv-entry-flyers .cv-credited-pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,max-content));
+  justify-items:center;
+  row-gap:5px;
+}
+.cv-credited-pair > .cv-design-credit {grid-column:1/-1}
+.cv-design-credit {display:block; margin-top:2px;}
