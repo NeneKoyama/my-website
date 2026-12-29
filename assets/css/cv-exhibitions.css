@@ -158,3 +158,9 @@
 }
 .cv-credited-pair > .cv-design-credit {grid-column:1/-1}
 .cv-design-credit {display:block; margin-top:2px;}
+
+/* Remove the oversized gaps between exhibition years. */
+@media screen {
+  .cv-page-v2 [aria-labelledby="exhibitions-heading"] .cv-year-group + .cv-year-group {margin-top:0;}
+  .cv-page-v2 [aria-labelledby="exhibitions-heading"] .cv-year-group:not(:last-child) > .cv-entry:last-child {padding-bottom:24px;}
+}
